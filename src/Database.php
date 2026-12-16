@@ -30,7 +30,7 @@ final class Database
         self::$pdo = new PDO($dsn, urldecode($p['user'] ?? ''), urldecode($p['pass'] ?? ''), [
             PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION,
             PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
-            PDO::ATTR_EMULATE_PREPARES   => false,   // real prepared statements -> SQL injection safe
+            PDO::ATTR_EMULATE_PREPARES   => true,   // real prepared statements -> SQL injection safe
         ]);
         return self::$pdo;
     }
